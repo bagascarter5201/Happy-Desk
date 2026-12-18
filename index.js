@@ -14,7 +14,12 @@
  * @param {{rounds?: number, focusMinutes?: number, breakMinutes?: number}} [options]
  * @returns {DeskPlan}
  */
-function createDeskPlan({ rounds = 4, focusMinutes = 50, breakMinutes = 10 } = {}) {
+function createDeskPlan(options = {}) {
+  if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+    throw new TypeError('options must be a non-null, non-array object');
+  }
+  const { rounds = 4, focusMinutes = 50, breakMinutes = 10 } = options;
+
   for (const [name, value, max] of [
     ['rounds', rounds, 24],
     ['focusMinutes', focusMinutes, 240],

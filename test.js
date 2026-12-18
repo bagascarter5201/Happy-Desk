@@ -24,6 +24,15 @@ for (const field of ['rounds', 'focusMinutes', 'breakMinutes']) {
   assert.throws(() => createDeskPlan({ [field]: limit + 1 }), RangeError);
 }
 
+assert.deepEqual(createDeskPlan(undefined), plan);
+assert.deepEqual(createDeskPlan({}), plan);
+for (const value of [null, false, true, 2, '2', Symbol('options'), 2n, [], [2], () => {}]) {
+  assert.throws(() => createDeskPlan(value), {
+    name: 'TypeError',
+    message: 'options must be a non-null, non-array object',
+  });
+}
+
 const options = { rounds: 2 };
 createDeskPlan(options);
 assert.deepEqual(options, { rounds: 2 });
